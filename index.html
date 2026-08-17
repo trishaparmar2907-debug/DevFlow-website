@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevFlow - Web Development Service</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <nav>
+            <div class="logo">DevFlow</div>
+
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+
+        <section id="home">
+
+            <span class="hero-badge">✦ DIGITAL EXPERIENCES FOR MODERN BUSINESSES</span>
+
+            <h1>BUILD YOUR DIGITAL FUTURE</h1>
+
+            <p>
+                Create modern and responsive websites
+                that make your business stand out.
+            </p>
+
+            <a href="#contact">Get Started →</a>
+
+        </section>
+
+        <section id="services">
+
+            <h2>Our Services</h2>
+
+            <p class="section-intro">
+                We create thoughtful digital experiences that combine
+                modern design, powerful development and responsive performance.
+            </p>
+
+            <div class="service-container">
+
+                <div class="servicecard">
+                    <div class="service-icon">◇</div>
+                    <h3>Web Design</h3>
+                    <p>
+                        Creating clean and engaging interfaces
+                        focused on user experience.
+                    </p>
+                </div>
+
+                <div class="servicecard">
+                    <div class="service-icon">&lt;/&gt;</div>
+                    <h3>Web Development</h3>
+                    <p>
+                        Building fast, functional and scalable
+                        websites for modern businesses.
+                    </p>
+                </div>
+
+                <div class="servicecard">
+                    <div class="service-icon">⌁</div>
+                    <h3>Responsive Design</h3>
+                    <p>
+                        Creating seamless experiences that work
+                        beautifully across every device.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <section id="about">
+
+            <div class="about-content">
+
+                <div class="about-text">
+                    <span class="small-title">ABOUT DEVFLOW</span>
+
+                    <h2>Building digital experiences that matter.</h2>
+
+                    <p>
+                        We create modern, responsive and user-friendly
+                        websites that help businesses build a strong
+                        presence online.
+                    </p>
+                </div>
+
+                <div class="about-features">
+
+                    <div class="feature">
+                        <span>01</span>
+                        <div>
+                            <h3>Modern Design</h3>
+                            <p>Clean interfaces built around your brand.</p>
+                        </div>
+                    </div>
+
+                    <div class="feature">
+                        <span>02</span>
+                        <div>
+                            <h3>Responsive Development</h3>
+                            <p>Designed to work across every screen size.</p>
+                        </div>
+                    </div>
+
+                    <div class="feature">
+                        <span>03</span>
+                        <div>
+                            <h3>User-focused Experience</h3>
+                            <p>Simple and enjoyable experiences for users.</p>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="cta">
+
+            <span class="small-title">HAVE A PROJECT IN MIND?</span>
+
+            <h2>Let's build something great together.</h2>
+
+            <a href="#contact">Contact Us →</a>
+
+        </section>
+
+        <section id="contact">
+
+            <h2>Let's Talk</h2>
+
+            <p class="section-intro">
+                Have a project or idea? Send us a message and
+                let's start a conversation.
+            </p>
+
+            <form id="contactform">
+
+                <label for="name">Name</label>
+                <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    placeholder="Enter your name"
+                    oninput="checkname(this, document.getElementById('e1'))"
+                    required
+                >
+                <span id="e1"></span>
+
+                <label for="email">Email</label>
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="Enter your email"
+                    oninput="checkemail(this, document.getElementById('e2'))"
+                    required
+                >
+                <span id="e2"></span>
+
+                <label for="message">Message</label>
+                <textarea
+                    id="message"
+                    name="message"
+                    placeholder="Tell us about your project..."
+                    oninput="checkmessage(this, document.getElementById('e3'))"
+                    required
+                ></textarea>
+                <span id="e3"></span>
+
+                <button type="submit">Send Message →</button>
+
+                <p id="errormsg"></p>
+                <p id="successmsg"></p>
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>© 2026 DevFlow. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,706 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #eef2f7;
+    color: #1e293b;
+    line-height: 1.6;
+}
+
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    background: rgba(238, 242, 247, 0.94);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid #d8dee8;
+}
+
+nav {
+    width: min(1400px, 92%);
+    margin: auto;
+    padding: 24px 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    color: #2563eb;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 45px;
+}
+
+nav a {
+    position: relative;
+    color: #475569;
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+nav a:hover {
+    color: #2563eb;
+}
+
+nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -8px;
+    width: 0;
+    height: 2px;
+    background: #3b82f6;
+    transition: width 0.3s ease;
+}
+
+nav a:hover::after {
+    width: 100%;
+}
+
+#home {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 160px 30px 120px;
+    background:
+        radial-gradient(circle at 15% 25%, rgba(59, 130, 246, 0.10), transparent 30%),
+        radial-gradient(circle at 85% 70%, rgba(99, 102, 241, 0.08), transparent 30%),
+        #eef2f7;
+}
+
+.hero-badge {
+    padding: 9px 17px;
+    margin-bottom: 28px;
+    border: 1px solid #cbd5e1;
+    border-radius: 30px;
+    background: rgba(255, 255, 255, 0.55);
+    color: #2563eb;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+#home h1 {
+    max-width: 1100px;
+    font-size: clamp(60px, 7vw, 105px);
+    line-height: 1.02;
+    font-weight: 800;
+    letter-spacing: -4px;
+    color: #172033;
+    margin-bottom: 35px;
+}
+
+#home p {
+    max-width: 800px;
+    color: #64748b;
+    font-size: 22px;
+    line-height: 1.8;
+    margin-bottom: 45px;
+}
+
+#home a,
+.cta a {
+    display: inline-block;
+    padding: 18px 40px;
+    border-radius: 10px;
+    background: #2563eb;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: 700;
+    box-shadow: 0 10px 25px rgba(37, 99, 235, 0.20);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+#home a:hover,
+.cta a:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 35px rgba(37, 99, 235, 0.28);
+}
+
+#services {
+    width: min(1400px, 92%);
+    margin: auto;
+    padding: 140px 10px;
+}
+
+#services h2,
+#contact h2 {
+    text-align: center;
+    font-size: 52px;
+    color: #1e293b;
+    margin-bottom: 20px;
+}
+
+.section-intro {
+    max-width: 750px;
+    margin: 0 auto 55px;
+    text-align: center;
+    color: #64748b;
+    font-size: 19px;
+    line-height: 1.8;
+}
+
+.service-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 35px;
+}
+
+.servicecard {
+    position: relative;
+    padding: 50px 40px;
+    min-height: 300px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: #f8fafc;
+    border: 1px solid #d8dee8;
+    border-radius: 18px;
+    box-shadow: 0 10px 30px rgba(30, 41, 59, 0.07);
+    overflow: hidden;
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.servicecard:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 18px 40px rgba(30, 41, 59, 0.12);
+}
+
+.servicecard::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: #3b82f6;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s ease;
+}
+
+.servicecard:hover::before {
+    transform: scaleX(1);
+}
+
+.service-icon {
+    width: 58px;
+    height: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 25px;
+    border-radius: 14px;
+    background: #e8f0fe;
+    color: #2563eb;
+    font-size: 25px;
+    font-weight: 700;
+}
+
+.servicecard h3 {
+    font-size: 28px;
+    color: #1e293b;
+    margin-bottom: 15px;
+}
+
+.servicecard p {
+    color: #64748b;
+    font-size: 18px;
+    line-height: 1.8;
+}
+
+#about {
+    padding: 140px 30px;
+    background: #e4e9f0;
+}
+
+.about-content {
+    width: min(1200px, 92%);
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 90px;
+    align-items: center;
+}
+
+.small-title {
+    color: #2563eb;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.about-text h2 {
+    max-width: 600px;
+    margin: 18px 0 25px;
+    font-size: 50px;
+    line-height: 1.15;
+    color: #1e293b;
+}
+
+.about-text p {
+    max-width: 600px;
+    color: #64748b;
+    font-size: 20px;
+    line-height: 1.9;
+}
+
+.about-features {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.feature {
+    display: flex;
+    gap: 25px;
+    padding: 28px;
+    background: #f8fafc;
+    border: 1px solid #d8dee8;
+    border-radius: 14px;
+    box-shadow: 0 8px 25px rgba(30, 41, 59, 0.06);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.feature:hover {
+    transform: translateX(6px);
+    box-shadow: 0 12px 30px rgba(30, 41, 59, 0.10);
+}
+
+.feature > span {
+    color: #2563eb;
+    font-size: 16px;
+    font-weight: 800;
+}
+
+.feature h3 {
+    color: #1e293b;
+    font-size: 20px;
+    margin-bottom: 6px;
+}
+
+.feature p {
+    color: #64748b;
+    font-size: 16px;
+}
+
+.cta {
+    padding: 130px 30px;
+    text-align: center;
+    background: #eef2f7;
+}
+
+.cta h2 {
+    max-width: 800px;
+    margin: 18px auto 35px;
+    color: #1e293b;
+    font-size: 52px;
+    line-height: 1.2;
+}
+
+#contact {
+    width: min(950px, 92%);
+    margin: auto;
+    padding: 140px 10px;
+}
+
+#contactform {
+    background: #f8fafc;
+    padding: 55px;
+    border-radius: 20px;
+    border: 1px solid #d8dee8;
+    box-shadow: 0 18px 50px rgba(30, 41, 59, 0.08);
+}
+
+#contactform label {
+    display: block;
+    margin-bottom: 9px;
+    color: #334155;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+#contactform input,
+#contactform textarea {
+    width: 100%;
+    padding: 17px 18px;
+    margin-bottom: 6px;
+    background: #eef2f7;
+    color: #1e293b;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    font-size: 17px;
+    font-family: inherit;
+    outline: none;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+#contactform input::placeholder,
+#contactform textarea::placeholder {
+    color: #94a3b8;
+}
+
+#contactform input:focus,
+#contactform textarea:focus {
+    border-color: #3b82f6;
+    background: #ffffff;
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.10);
+}
+
+#contactform textarea {
+    min-height: 180px;
+    resize: vertical;
+}
+
+#e1,
+#e2,
+#e3 {
+    display: block;
+    color: #dc2626;
+    font-size: 14px;
+    margin-bottom: 17px;
+}
+
+#errormsg {
+    color: #dc2626;
+    text-align: center;
+    margin-top: 20px;
+    font-weight: 600;
+    font-size: 16px;
+}
+
+#successmsg {
+    color: #15803d;
+    text-align: center;
+    margin-top: 20px;
+    font-weight: 600;
+    font-size: 16px;
+}
+
+#contactform button {
+    width: 100%;
+    padding: 18px;
+    margin-top: 18px;
+    border: none;
+    border-radius: 10px;
+    background: #2563eb;
+    color: #ffffff;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 10px 25px rgba(37, 99, 235, 0.20);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+#contactform button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 30px rgba(37, 99, 235, 0.28);
+}
+
+footer {
+    background: #1e293b;
+    color: #cbd5e1;
+    text-align: center;
+    padding: 35px 20px;
+    font-size: 16px;
+}
+
+@media (max-width: 900px) {
+
+    nav {
+        width: 94%;
+        padding: 20px 5px;
+    }
+
+    nav ul {
+        gap: 25px;
+    }
+
+    nav a {
+        font-size: 16px;
+    }
+
+    #home {
+        padding: 150px 25px 100px;
+    }
+
+    #home h1 {
+        font-size: clamp(50px, 9vw, 75px);
+        letter-spacing: -3px;
+    }
+
+    #home p {
+        font-size: 20px;
+    }
+
+    #services {
+        padding: 100px 10px;
+    }
+
+    #services h2,
+    #contact h2 {
+        font-size: 44px;
+    }
+
+    .service-container {
+        grid-template-columns: 1fr;
+        max-width: 650px;
+        margin: auto;
+    }
+
+    .servicecard {
+        min-height: 260px;
+    }
+
+    .about-content {
+        grid-template-columns: 1fr;
+        gap: 55px;
+    }
+
+    .about-text h2 {
+        font-size: 44px;
+    }
+
+    .about-text {
+        text-align: center;
+    }
+
+    .about-text p {
+        margin: auto;
+    }
+
+    .cta h2 {
+        font-size: 44px;
+    }
+}
+
+@media (max-width: 600px) {
+
+    header {
+        position: absolute;
+    }
+
+    nav {
+        width: 92%;
+        padding: 18px 0;
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .logo {
+        font-size: 28px;
+    }
+
+    nav ul {
+        gap: 18px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    nav a {
+        font-size: 14px;
+    }
+
+    nav a::after {
+        bottom: -5px;
+    }
+
+    #home {
+        min-height: 100vh;
+        padding: 160px 20px 90px;
+    }
+
+    .hero-badge {
+        padding: 8px 12px;
+        margin-bottom: 25px;
+        font-size: 10px;
+        letter-spacing: 0.8px;
+    }
+
+    #home h1 {
+        font-size: clamp(42px, 14vw, 60px);
+        letter-spacing: -2px;
+        line-height: 1.05;
+        margin-bottom: 25px;
+    }
+
+    #home p {
+        font-size: 17px;
+        line-height: 1.7;
+        margin-bottom: 35px;
+    }
+
+    #home a,
+    .cta a {
+        padding: 15px 30px;
+        font-size: 16px;
+    }
+
+    #services {
+        width: 92%;
+        padding: 90px 0;
+    }
+
+    #services h2,
+    #contact h2 {
+        font-size: 38px;
+    }
+
+    .section-intro {
+        font-size: 17px;
+        margin-bottom: 40px;
+    }
+
+    .service-container {
+        gap: 20px;
+    }
+
+    .servicecard {
+        padding: 35px 28px;
+        min-height: 250px;
+    }
+
+    .service-icon {
+        width: 50px;
+        height: 50px;
+        margin-bottom: 20px;
+        font-size: 21px;
+    }
+
+    .servicecard h3 {
+        font-size: 24px;
+    }
+
+    .servicecard p {
+        font-size: 16px;
+    }
+
+    #about {
+        padding: 90px 20px;
+    }
+
+    .about-content {
+        width: 100%;
+        gap: 40px;
+    }
+
+    .about-text h2 {
+        font-size: 38px;
+    }
+
+    .about-text p {
+        font-size: 17px;
+    }
+
+    .feature {
+        padding: 22px;
+        gap: 17px;
+    }
+
+    .feature h3 {
+        font-size: 18px;
+    }
+
+    .feature p {
+        font-size: 14px;
+    }
+
+    .cta {
+        padding: 90px 20px;
+    }
+
+    .cta h2 {
+        font-size: 38px;
+    }
+
+    #contact {
+        width: 92%;
+        padding: 90px 0;
+    }
+
+    #contactform {
+        padding: 30px 22px;
+    }
+
+    #contactform label {
+        font-size: 16px;
+    }
+
+    #contactform input,
+    #contactform textarea {
+        padding: 15px;
+        font-size: 16px;
+    }
+
+    #contactform textarea {
+        min-height: 150px;
+    }
+
+    #contactform button {
+        padding: 16px;
+        font-size: 16px;
+    }
+
+    footer {
+        padding: 28px 15px;
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 380px) {
+
+    nav ul {
+        gap: 12px;
+    }
+
+    nav a {
+        font-size: 13px;
+    }
+
+    #home h1 {
+        font-size: 40px;
+    }
+
+    .hero-badge {
+        font-size: 9px;
+    }
+
+    #services h2,
+    #contact h2,
+    .about-text h2,
+    .cta h2 {
+        font-size: 34px;
+    }
+
+    .servicecard {
+        padding: 30px 22px;
+    }
+
+    .feature {
+        padding: 18px;
+    }
+}
